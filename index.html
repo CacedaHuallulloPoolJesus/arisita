@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Arisita — Con todo el amor de Ariana 💖</title>
+  <!-- Fuentes: Pacifico (títulos), Poppins y Quicksand (cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ========== Variables y reset ========== */
+    :root {
+      --pink-soft: #ffd6e8;
+      --pink-mid: #ffb3d9;
+      --pink-deep: #ff8cc8;
+      --lilac: #e8d5ff;
+      --lilac-deep: #c9b6f0;
+      --cream: #fff9f3;
+      --beige: #f5ebe0;
+      --gold: #e8c87a;
+      --gold-soft: #f5e6c8;
+      --white: #ffffff;
+      --text: #5c4a5f;
+      --shadow-soft: 0 8px 32px rgba(255, 140, 200, 0.25);
+      --glow-pink: 0 0 24px rgba(255, 150, 200, 0.6);
+      --glass: rgba(255, 255, 255, 0.45);
+      --neon-pink: #ff6eb4;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Quicksand", "Poppins", sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(165deg, var(--cream) 0%, var(--pink-soft) 35%, var(--lilac) 70%, var(--beige) 100%);
+      background-attachment: fixed;
+    }
+
+    /* Partículas de fondo (capa fija) */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+      animation: floatParticle 12s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Corazones flotando */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart-float {
+      position: absolute;
+      font-size: clamp(14px, 3vw, 22px);
+      opacity: 0.35;
+      animation: heartRise 14s ease-in-out infinite;
+    }
+
+    @keyframes heartRise {
+      0%, 100% { transform: translateY(100vh) scale(0.8) rotate(-10deg); opacity: 0; }
+      15% { opacity: 0.4; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(-15vh) scale(1.1) rotate(10deg); opacity: 0; }
+    }
+
+    /* Layout principal */
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 4rem;
+    }
+
+    /* ========== Hero ========== */
+    .hero {
+      text-align: center;
+      padding: 2rem 1rem 2.5rem;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pink-deep);
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: "Pacifico", cursive;
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      background: linear-gradient(120deg, var(--pink-deep), var(--lilac-deep), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(255, 140, 200, 0.35));
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-sub {
+      font-family: "Poppins", sans-serif;
+      font-size: clamp(0.95rem, 3.5vw, 1.15rem);
+      font-weight: 500;
+      color: var(--text);
+      opacity: 0.9;
+      max-width: 28rem;
+      margin: 0 auto 1.25rem;
+      line-height: 1.5;
+    }
+
+    .hero-icons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .mini-icon {
+      font-size: 1.35rem;
+      animation: iconBounce 2.2s ease-in-out infinite;
+    }
+
+    .mini-icon:nth-child(2) { animation-delay: 0.2s; }
+    .mini-icon:nth-child(3) { animation-delay: 0.4s; }
+    .mini-icon:nth-child(4) { animation-delay: 0.6s; }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Flores decorativas esquinas hero */
+    .flower-deco {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.85;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.08));
+    }
+
+    .hero-wrap { position: relative; }
+
+    /* ========== Barra gamer decorativa ========== */
+    .gamer-bar-wrap {
+      margin: 0 auto 1.5rem;
+      max-width: 340px;
+      animation: fadeInUp 1s 0.2s ease forwards;
+      opacity: 0;
+      animation-fill-mode: forwards;
+    }
+
+    .gamer-bar-label {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--pink-deep);
+      margin-bottom: 0.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .gamer-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.5);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 1px 4px rgba(255, 140, 200, 0.2);
+    }
+
+    .gamer-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink-mid), var(--lilac-deep), var(--gold));
+      box-shadow: var(--glow-pink);
+      animation: barLoad 2.5s ease-out 0.5s forwards;
+    }
+
+    @keyframes barLoad {
+      to { width: 100%; }
+    }
+
+    /* ========== Reproductor música ========== */
+    .music-section {
+      margin-bottom: 2rem;
+      animation: fadeInUp 1s 0.35s ease forwards;
+      opacity: 0;
+      animation-fill-mode: forwards;
+    }
+
+    .music-card {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 1.25rem;
+      padding: 1.25rem 1.25rem 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .music-card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 182, 218, 0.25) 0%, transparent 45%);
+      animation: shimmer 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .music-inner { position: relative; z-index: 1; }
+
+    .music-visual {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .vinyl {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--pink-mid), var(--lilac), var(--gold-soft), var(--pink-mid));
+      border: 4px solid var(--white);
+      box-shadow: var(--shadow-soft), var(--glow-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      flex-shrink: 0;
+    }
+
+    .vinyl.spinning {
+      animation: spin 4s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .music-info h3 {
+      font-family: "Poppins", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .music-info p {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      margin-top: 0.2rem;
+    }
+
+    .btn-music {
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--pink-mid), var(--lilac-deep));
+      color: var(--white);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+      box-shadow: 0 6px 20px rgba(200, 120, 200, 0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+
+    .btn-music:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 28px rgba(200, 100, 180, 0.5), var(--glow-pink);
+      filter: brightness(1.05);
+    }
+
+    .btn-music:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 28px;
+      margin-top: 0.75rem;
+      justify-content: center;
+    }
+
+    .wave-bars span {
+      width: 5px;
+      background: linear-gradient(180deg, var(--pink-deep), var(--lilac-deep));
+      border-radius: 4px;
+      animation: wave 0.8s ease-in-out infinite alternate;
+      opacity: 0.4;
+    }
+
+    .wave-bars.playing span { opacity: 1; }
+
+    .wave-bars span:nth-child(1) { height: 40%; animation-delay: 0s; }
+    .wave-bars span:nth-child(2) { height: 70%; animation-delay: 0.1s; }
+    .wave-bars span:nth-child(3) { height: 100%; animation-delay: 0.2s; }
+    .wave-bars span:nth-child(4) { height: 55%; animation-delay: 0.15s; }
+    .wave-bars span:nth-child(5) { height: 85%; animation-delay: 0.25s; }
+
+    @keyframes wave {
+      from { transform: scaleY(0.35); }
+      to { transform: scaleY(1); }
+    }
+
+    /* Cinta adhesiva decorativa (reutilizable) */
+    .tape {
+      position: absolute;
+      width: 56px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      z-index: 5;
+      border-radius: 2px;
+      opacity: 0.95;
+    }
+
+    /* ========== Carta principal ========== */
+    .letter-section {
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 1s 0.5s ease forwards;
+      opacity: 0;
+      animation-fill-mode: forwards;
+    }
+
+    .letter-paper {
+      position: relative;
+      background: linear-gradient(180deg, #fffefb 0%, var(--cream) 100%);
+      border-radius: 1rem;
+      padding: 2rem 1.5rem 2.25rem;
+      box-shadow: 0 12px 40px rgba(180, 140, 160, 0.2), 0 1px 0 rgba(255,255,255,0.9) inset;
+      border: 1px solid rgba(255, 220, 235, 0.8);
+      font-family: "Quicksand", sans-serif;
+      font-size: clamp(0.95rem, 2.8vw, 1.05rem);
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      left: 2.5rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, rgba(255, 182, 218, 0.35), transparent);
+      pointer-events: none;
+    }
+
+    .letter-paper p { margin-bottom: 1rem; padding-left: 0.5rem; }
+    .letter-paper p:last-child { margin-bottom: 0; }
+
+    .letter-greeting {
+      font-family: "Pacifico", cursive;
+      font-size: 1.35rem;
+      color: var(--pink-deep);
+      margin-bottom: 1rem !important;
+    }
+
+    .highlight {
+      color: var(--pink-deep);
+      font-weight: 600;
+    }
+
+    .sticker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 1.25rem;
+      justify-content: center;
+    }
+
+    .sticker {
+      font-size: 1.4rem;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.08));
+      animation: stickerWiggle 3s ease-in-out infinite;
+    }
+
+    .sticker:nth-child(2) { animation-delay: 0.5s; }
+    .sticker:nth-child(3) { animation-delay: 1s; }
+
+    @keyframes stickerWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-6deg); }
+      75% { transform: rotate(6deg); }
+    }
+
+    /* Frases flotantes scrapbook */
+    .scrap-phrases {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin: 1.5rem 0 0;
+    }
+
+    .phrase-pill {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 200, 230, 0.6);
+      color: var(--pink-deep);
+      box-shadow: 0 2px 8px rgba(255, 150, 200, 0.15);
+      animation: fadeInUp 0.8s ease backwards;
+    }
+
+    .phrase-pill:nth-child(1) { animation-delay: 0.6s; }
+    .phrase-pill:nth-child(2) { animation-delay: 0.7s; }
+    .phrase-pill:nth-child(3) { animation-delay: 0.8s; }
+    .phrase-pill:nth-child(4) { animation-delay: 0.9s; }
+
+    /* ========== Sección misión / preguntas ========== */
+    .mission-section {
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 1s 0.65s ease forwards;
+      opacity: 0;
+      animation-fill-mode: forwards;
+    }
+
+    .mission-card {
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 1.25rem;
+      padding: 1.75rem 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .mission-card .tape { top: 12px; }
+
+    .mission-title {
+      font-family: "Pacifico", cursive;
+      font-size: clamp(1.35rem, 5vw, 1.85rem);
+      text-align: center;
+      color: var(--pink-deep);
+      margin-bottom: 0.35rem;
+    }
+
+    .mission-sub {
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .neon-stars {
+      text-align: center;
+      font-size: 1.1rem;
+      letter-spacing: 0.4em;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px var(--neon-pink), 0 0 20px rgba(255, 110, 180, 0.5);
+      color: var(--neon-pink);
+    }
+
+    .question-block {
+      margin-bottom: 1.5rem;
+      padding: 1.25rem;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 220, 235, 0.5);
+    }
+
+    .question-block h4 {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      line-height: 1.45;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .opt-btn {
+      font-family: "Quicksand", sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      border: 2px solid rgba(255, 200, 220, 0.6);
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 8px rgba(200, 150, 180, 0.12);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--pink-mid);
+      background: linear-gradient(135deg, rgba(255, 214, 232, 0.9), rgba(255, 255, 255, 0.95));
+      transform: translateX(4px);
+      box-shadow: var(--glow-pink);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .opt-btn.correct {
+      border-color: #7dd87d;
+      background: linear-gradient(135deg, #e8ffe8, #fff);
+      box-shadow: 0 0 16px rgba(120, 220, 140, 0.4);
+    }
+
+    .opt-btn.wrong {
+      border-color: #ffb3b3;
+      background: rgba(255, 240, 240, 0.95);
+    }
+
+    .progress-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .progress-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      border: 2px solid var(--pink-mid);
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .progress-dots span.done {
+      background: var(--pink-deep);
+      transform: scale(1.15);
+      box-shadow: var(--glow-pink);
+    }
+
+    /* ========== Overlay BOOYAH ========== */
+    #booyah-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: rgba(40, 25, 45, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    #booyah-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .booyah-text {
+      font-family: "Pacifico", cursive;
+      font-size: clamp(3rem, 14vw, 6rem);
+      background: linear-gradient(120deg, #fff, var(--pink-mid), var(--gold), #fff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: booyahPulse 0.6s ease-in-out infinite alternate, gradientShift 2s linear infinite;
+      text-shadow: none;
+      filter: drop-shadow(0 0 30px rgba(255, 100, 180, 0.9));
+    }
+
+    @keyframes booyahPulse {
+      from { transform: scale(1) rotate(-1deg); }
+      to { transform: scale(1.06) rotate(1deg); }
+    }
+
+    @keyframes gradientShift {
+      to { background-position: 200% center; }
+    }
+
+    .booyah-sub {
+      font-family: "Poppins", sans-serif;
+      font-size: clamp(1rem, 4vw, 1.35rem);
+      color: var(--white);
+      margin-top: 0.5rem;
+      text-align: center;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    .screen-shake {
+      animation: shake 0.4s ease-in-out 3;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-4px, 2px); }
+      40% { transform: translate(4px, -2px); }
+      60% { transform: translate(-3px, -2px); }
+      80% { transform: translate(3px, 1px); }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      pointer-events: none;
+    }
+
+    /* ========== Galería polaroid ========== */
+    .gallery-section {
+      animation: fadeInUp 1s 0.8s ease forwards;
+      opacity: 0;
+      animation-fill-mode: forwards;
+    }
+
+    .gallery-title {
+      font-family: "Pacifico", cursive;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      text-align: center;
+      color: var(--pink-deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (min-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.25rem 1.5rem;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .polaroid {
+      position: relative;
+      background: #fff;
+      padding: 0.65rem 0.65rem 2.5rem;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px rgba(150, 100, 130, 0.2), 0 2px 0 rgba(255,255,255,0.8) inset;
+      transform: rotate(var(--rot, -2deg));
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      animation: polaroidIn 0.8s ease backwards;
+    }
+
+    .polaroid:nth-child(1) { --rot: -3deg; animation-delay: 0.1s; }
+    .polaroid:nth-child(2) { --rot: 2deg; animation-delay: 0.2s; }
+    .polaroid:nth-child(3) { --rot: -1.5deg; animation-delay: 0.3s; }
+    .polaroid:nth-child(4) { --rot: 2.5deg; animation-delay: 0.4s; }
+    .polaroid:nth-child(5) { --rot: -2deg; animation-delay: 0.5s; }
+    .polaroid:nth-child(6) { --rot: 1.5deg; animation-delay: 0.6s; }
+
+    @keyframes polaroidIn {
+      from { opacity: 0; transform: rotate(var(--rot, 0)) translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: rotate(var(--rot, 0)) translateY(0) scale(1); }
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.03) translateY(-6px);
+      box-shadow: 0 18px 45px rgba(200, 120, 160, 0.35), var(--glow-pink);
+      z-index: 3;
+    }
+
+    .polaroid-frame {
+      border-radius: 2px;
+      overflow: hidden;
+      border: 3px solid var(--pink-soft);
+      background: var(--beige);
+      aspect-ratio: 1;
+      position: relative;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Marcos y decoraciones por polaroid */
+    .deco-flower {
+      position: absolute;
+      font-size: 1.5rem;
+      z-index: 2;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.12));
+      pointer-events: none;
+    }
+
+    .deco-heart {
+      position: absolute;
+      font-size: 1rem;
+      z-index: 2;
+      animation: heartPulse 1.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .polaroid .tape { top: -10px; }
+
+    .polaroid-caption {
+      position: absolute;
+      bottom: 0.5rem;
+      left: 0.65rem;
+      right: 0.65rem;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    /* Variantes decoración */
+    .p1 .deco-flower { top: -6px; right: -4px; }
+    .p1 .deco-heart { bottom: 42px; left: 6px; }
+
+    .p2 { border-top: 4px solid var(--lilac); }
+    .p2 .deco-flower { top: 50%; left: -8px; transform: translateY(-50%); font-size: 1.25rem; }
+    .p2 .deco-heart { top: 8px; right: 10px; }
+
+    .p3 .polaroid-frame { border-color: var(--lilac-deep); }
+    .p3 .deco-flower { bottom: 38px; right: 4px; }
+    .p3 .deco-heart { top: 10px; left: 8px; }
+
+    .p4 .tape { transform: translateX(-40%) rotate(5deg); }
+    .p4 .deco-flower { top: -4px; left: 10px; }
+    .p4 .deco-heart { bottom: 44px; right: 6px; }
+
+    .p5 { background: linear-gradient(180deg, #fff, #fff5fb); }
+    .p5 .deco-flower { bottom: 36px; left: -2px; }
+    .p5 .deco-heart { top: 6px; right: 6px; }
+
+    .p6 .polaroid-frame { border-color: var(--gold-soft); box-shadow: inset 0 0 0 2px rgba(232, 200, 122, 0.35); }
+    .p6 .deco-flower { top: -8px; left: 50%; transform: translateX(-50%); }
+    .p6 .deco-heart { bottom: 40px; left: 50%; transform: translateX(-50%); }
+
+    .sticker-corner {
+      position: absolute;
+      font-size: 1.15rem;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .p1 .sticker-corner { top: 52px; right: 4px; }
+    .p2 .sticker-corner { bottom: 48px; right: 2px; }
+    .p3 .sticker-corner { top: 48px; left: 2px; }
+    .p4 .sticker-corner { top: 50px; left: 4px; }
+    .p5 .sticker-corner { top: 46px; right: 0; }
+    .p6 .sticker-corner { bottom: 46px; right: 6px; }
+
+    /* Footer firma */
+    .footer-love {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 1.5rem;
+      font-family: "Pacifico", cursive;
+      font-size: 1.25rem;
+      color: var(--pink-deep);
+      opacity: 0.95;
+    }
+
+    .footer-love span {
+      display: block;
+      font-family: "Quicksand", sans-serif;
+      font-size: 0.85rem;
+      margin-top: 0.35rem;
+      font-weight: 600;
+    }
+
+    /* Accesibilidad: reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .gamer-bar-fill { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Capa de partículas suaves -->
+  <div id="particles" aria-hidden="true"></div>
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <!-- Audio: misma carpeta que index.html -->
+  <audio id="song" src="cancion.mp3" loop preload="auto"></audio>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="booyah-overlay" role="dialog" aria-modal="true" aria-labelledby="booyahTitle" aria-hidden="true">
+    <div class="booyah-text" id="booyahTitle">BOOYAH 💖</div>
+    <p class="booyah-sub">Nuestra amistad es legendaria — eres mi persona favorita y mi mejor dúo para siempre ✨</p>
+  </div>
+
+  <div class="wrap" id="mainWrap">
+    <header class="hero-wrap hero">
+      <span class="flower-deco" style="left: 2%; top: 0;">🌸</span>
+      <span class="flower-deco" style="right: 2%; top: 5%;">🌺</span>
+      <div class="hero-badge">✨ De Ariana para Arisita ✨</div>
+      <h1>TE QUIERO MUCHO ARISITA 💖</h1>
+      <p class="hero-sub">En esta partida llamada vida, siempre serás mi mejor dúo 🎮✨</p>
+      <div class="hero-icons" aria-hidden="true">
+        <span class="mini-icon">🎮</span>
+        <span class="mini-icon">💞</span>
+        <span class="mini-icon">✨</span>
+        <span class="mini-icon">🌷</span>
+      </div>
+    </header>
+
+    <div class="gamer-bar-wrap">
+      <div class="gamer-bar-label">
+        <span>💖 Amistad level</span>
+        <span>MAX ✨</span>
+      </div>
+      <div class="gamer-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+        <div class="gamer-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Reproductor con glassmorphism -->
+    <section class="music-section" aria-label="Música de fondo">
+      <div class="music-card">
+        <div class="tape"></div>
+        <div class="music-inner">
+          <div class="music-visual">
+            <div class="vinyl" id="vinyl" aria-hidden="true">💿</div>
+            <div class="music-info">
+              <h3>Nuestra canción</h3>
+              <p>Para recordar que eres increíble y que te quiero muchoooo 🎵</p>
+            </div>
+          </div>
+          <button type="button" class="btn-music" id="btnMusic">🎵 Reproducir nuestra canción</button>
+          <div class="wave-bars" id="waveBars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carta emotiva -->
+    <section class="letter-section" aria-labelledby="letterHeading">
+      <h2 id="letterHeading" class="visually-hidden">Carta para Arisita</h2>
+      <div class="letter-paper">
+        <div class="tape" style="transform: translateX(-30%) rotate(4deg);"></div>
+        <p class="letter-greeting">Arisita…</p>
+        <p>Quiero que recuerdes siempre que <span class="highlight">eres increíble</span> y que <span class="highlight">mereces lo mejor</span>. No mereces llorar por alguien que no supo valorar el corazón tan bonito que tienes.</p>
+        <p>Eres luz, eres alegría y eres demasiado especial para permitir que alguien apague tu sonrisa. <strong>Ya no llores</strong>, por favor… <span class="highlight">Siempre quiero verte sonreír</span>, verte feliz y verte brillar como realmente mereces ✨</p>
+        <p>Gracias por existir. Gracias por acompañarme en cada partida, en cada risa y en cada momento difícil. En este juego llamado vida… <span class="highlight">eres mi zona segura</span> 💖</p>
+        <p>No importa cuántas derrotas existan, siempre voy a estar orgullosa de ti. Eres <span class="highlight">mi compañera de equipo</span> y <span class="highlight">mi persona favorita</span>.</p>
+        <p style="font-family: 'Pacifico', cursive; font-size: 1.2rem; color: var(--pink-deep);">Te quiero muchísimo, Arisita 🎮💞</p>
+        <div class="sticker-row" aria-hidden="true">
+          <span class="sticker">🐰</span>
+          <span class="sticker">🌟</span>
+          <span class="sticker">💌</span>
+          <span class="sticker">🎀</span>
+          <span class="sticker">🧸</span>
+        </div>
+      </div>
+      <div class="scrap-phrases">
+        <span class="phrase-pill">eres mi zona segura</span>
+        <span class="phrase-pill">mi mejor dúo</span>
+        <span class="phrase-pill">te quiero muchoooo</span>
+        <span class="phrase-pill">mi teammate del alma</span>
+      </div>
+    </section>
+
+    <!-- Misión interactiva -->
+    <section class="mission-section" aria-labelledby="missionTitle">
+      <div class="mission-card">
+        <div class="tape" style="transform: translateX(20%) rotate(-5deg);"></div>
+        <p class="neon-stars" aria-hidden="true">★ ★ ★</p>
+        <h2 class="mission-title" id="missionTitle">NUESTRA AMISTAD ES UNA PARTIDA ÉPICA 💖</h2>
+        <p class="mission-sub">Completa esta misión especial ✨</p>
+
+        <div id="quizContainer">
+          <!-- Las preguntas se inyectan por JS -->
+        </div>
+
+        <div class="progress-dots" id="progressDots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería polaroid -->
+    <section class="gallery-section" aria-labelledby="galleryTitle">
+      <h2 class="gallery-title" id="galleryTitle">Recuerdos que brillan como BOOYAH ✨</h2>
+      <p style="text-align:center;font-family:Poppins,sans-serif;font-size:0.85rem;opacity:0.88;margin-bottom:0.25rem;">
+        Polaroids con todo el cariño — <span class="highlight">mi mejor dúo</span> en cada foto 💖
+      </p>
+      <div class="gallery-grid">
+        <article class="polaroid p1">
+          <div class="tape"></div>
+          <span class="deco-flower">🌷</span>
+          <span class="deco-heart">💕</span>
+          <span class="sticker-corner">✨</span>
+          <div class="polaroid-frame">
+            <img src="imagen1.jpeg" alt="Recuerdo 1 con Arisita" loading="lazy" width="400" height="400" />
+          </div>
+          <p class="polaroid-caption">Tu sonrisa merece quedarse para siempre 💖</p>
+        </article>
+        <article class="polaroid p2">
+          <div class="tape" style="transform: translateX(-55%) rotate(-4deg);"></div>
+          <span class="deco-flower">🌸</span>
+          <span class="deco-heart">💖</span>
+          <span class="sticker-corner">🎀</span>
+          <div class="polaroid-frame">
+            <img src="imagen2.jpeg" alt="Recuerdo 2 con Arisita" loading="lazy" width="400" height="400" />
+          </div>
+          <p class="polaroid-caption">No permitas que nadie apague tu brillo ✨</p>
+        </article>
+        <article class="polaroid p3">
+          <div class="tape"></div>
+          <span class="deco-flower">🌺</span>
+          <span class="deco-heart">💗</span>
+          <span class="sticker-corner">🎮</span>
+          <div class="polaroid-frame">
+            <img src="imagen3.jpeg" alt="Recuerdo 3 con Arisita" loading="lazy" width="400" height="400" />
+          </div>
+          <p class="polaroid-caption">Eres más fuerte de lo que imaginas 🎮</p>
+        </article>
+        <article class="polaroid p4">
+          <div class="tape"></div>
+          <span class="deco-flower">💐</span>
+          <span class="deco-heart">💞</span>
+          <span class="sticker-corner">⭐</span>
+          <div class="polaroid-frame">
+            <img src="imagen4.jpeg" alt="Recuerdo 4 con Arisita" loading="lazy" width="400" height="400" />
+          </div>
+          <p class="polaroid-caption">Siempre tendrás a alguien que te quiere muchísimo 💞</p>
+        </article>
+        <article class="polaroid p5">
+          <div class="tape" style="transform: translateX(35%) rotate(3deg);"></div>
+          <span class="deco-flower">🌼</span>
+          <span class="deco-heart">🩷</span>
+          <span class="sticker-corner">🌟</span>
+          <div class="polaroid-frame">
+            <img src="imagen5.jpeg" alt="Recuerdo 5 con Arisita" loading="lazy" width="400" height="400" />
+          </div>
+          <p class="polaroid-caption">Tu corazón bonito merece amor bonito 🌸</p>
+        </article>
+        <article class="polaroid p6">
+          <div class="tape"></div>
+          <span class="deco-flower">🌹</span>
+          <span class="deco-heart">💝</span>
+          <span class="sticker-corner">🏆</span>
+          <div class="polaroid-frame">
+            <img src="imagen6.jpeg" alt="Recuerdo 6 con Arisita" loading="lazy" width="400" height="400" />
+          </div>
+          <p class="polaroid-caption">Gracias por ser mi mejor dúo 💖</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer-love">
+      Con amor infinito, Ariana 💌
+      <span>Free Fire nos juntó, pero el cariño es para siempre — BOOYAH en el corazón 🎮💕</span>
+    </footer>
+  </div>
+
+  <!-- Estilo solo para screen readers -->
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------- Partículas de fondo ---------- */
+      var particlesEl = document.getElementById("particles");
+      var particleCount = 28;
+      for (var i = 0; i < particleCount; i++) {
+        var p = document.createElement("div");
+        p.className = "particle";
+        p.style.left = Math.random() * 100 + "%";
+        p.style.animationDelay = Math.random() * 12 + "s";
+        p.style.animationDuration = 10 + Math.random() * 8 + "s";
+        var size = 4 + Math.random() * 6;
+        p.style.width = size + "px";
+        p.style.height = size + "px";
+        particlesEl.appendChild(p);
+      }
+
+      /* ---------- Corazones flotantes extra ---------- */
+      var heartsBg = document.getElementById("heartsBg");
+      var heartChars = ["💗", "💕", "💖", "💞", "🩷", "✨"];
+      for (var h = 0; h < 12; h++) {
+        var heart = document.createElement("span");
+        heart.className = "heart-float";
+        heart.textContent = heartChars[h % heartChars.length];
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.animationDelay = Math.random() * 10 + "s";
+        heart.style.animationDuration = 12 + Math.random() * 8 + "s";
+        heartsBg.appendChild(heart);
+      }
+
+      /* ---------- Audio + botón + visual ---------- */
+      var audio = document.getElementById("song");
+      var btnMusic = document.getElementById("btnMusic");
+      var vinyl = document.getElementById("vinyl");
+      var waveBars = document.getElementById("waveBars");
+
+      function setPlayingUI(playing) {
+        if (playing) {
+          vinyl.classList.add("spinning");
+          waveBars.classList.add("playing");
+          btnMusic.textContent = "⏸ Pausar nuestra canción";
+        } else {
+          vinyl.classList.remove("spinning");
+          waveBars.classList.remove("playing");
+          btnMusic.textContent = "🎵 Reproducir nuestra canción";
+        }
+      }
+
+      function tryAutoplay() {
+        var playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(function () {
+              setPlayingUI(true);
+            })
+            .catch(function () {
+              setPlayingUI(false);
+            });
+        }
+      }
+
+      tryAutoplay();
+
+      btnMusic.addEventListener("click", function () {
+        if (audio.paused) {
+          audio.play().then(function () {
+            setPlayingUI(true);
+          }).catch(function () {
+            setPlayingUI(false);
+          });
+        } else {
+          audio.pause();
+          setPlayingUI(false);
+        }
+      });
+
+      audio.addEventListener("ended", function () {
+        setPlayingUI(false);
+      });
+
+      /* ---------- Quiz: 3 preguntas ---------- */
+      var questions = [
+        {
+          q: "¿Quién es mi mejor amiga y mi persona favorita?",
+          options: ["Una random", "Mi dúo", "Arisita", "Una pro player"],
+          correct: 2
+        },
+        {
+          q: "¿Qué eres para mí en esta partida llamada vida?",
+          options: ["Una amiga", "Mi apoyo", "Mi zona segura", "Mi teammate"],
+          correct: 2
+        },
+        {
+          q: "¿Qué deseo para Arisita siempre?",
+          options: ["Que llore", "Que se rinda", "Que sonría y sea feliz", "Nada"],
+          correct: 2
+        }
+      ];
+
+      var quizContainer = document.getElementById("quizContainer");
+      var progressDots = document.querySelectorAll("#progressDots span");
+      var currentQ = 0;
+      var mainWrap = document.getElementById("mainWrap");
+      var booyahOverlay = document.getElementById("booyah-overlay");
+
+      function renderQuestion(index) {
+        quizContainer.innerHTML = "";
+        if (index >= questions.length) return;
+
+        var data = questions[index];
+        var block = document.createElement("div");
+        block.className = "question-block";
+        block.setAttribute("role", "group");
+        block.setAttribute("aria-label", "Pregunta " + (index + 1));
+
+        var title = document.createElement("h4");
+        title.textContent = data.q;
+        block.appendChild(title);
+
+        var opts = document.createElement("div");
+        opts.className = "options";
+
+        for (var o = 0; o < data.options.length; o++) {
+          (function (optIndex) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn";
+            btn.textContent = data.options[optIndex];
+            btn.addEventListener("click", function onChoose() {
+              var buttons = opts.querySelectorAll(".opt-btn");
+              for (var b = 0; b < buttons.length; b++) {
+                buttons[b].disabled = true;
+              }
+              if (optIndex === data.correct) {
+                btn.classList.add("correct");
+                progressDots[index].classList.add("done");
+                setTimeout(function () {
+                  currentQ++;
+                  if (currentQ < questions.length) {
+                    renderQuestion(currentQ);
+                  } else {
+                    celebrate();
+                  }
+                }, 650);
+              } else {
+                btn.classList.add("wrong");
+                for (var c = 0; c < buttons.length; c++) {
+                  if (c === data.correct) {
+                    buttons[c].classList.add("correct");
+                  }
+                }
+                setTimeout(function () {
+                  for (var b2 = 0; b2 < buttons.length; b2++) {
+                    buttons[b2].disabled = false;
+                    buttons[b2].classList.remove("correct", "wrong");
+                  }
+                }, 900);
+              }
+            });
+            opts.appendChild(btn);
+          })(o);
+        }
+
+        block.appendChild(opts);
+        quizContainer.appendChild(block);
+      }
+
+      renderQuestion(0);
+
+      /* ---------- Confetti + BOOYAH + lluvia corazones ---------- */
+      var confettiCanvas = document.getElementById("confetti-canvas");
+      var ctx = confettiCanvas.getContext("2d");
+      var confettiPieces = [];
+      var animatingConfetti = false;
+
+      function resizeCanvas() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      function spawnConfetti() {
+        confettiPieces = [];
+        var colors = ["#ffb3d9", "#e8d5ff", "#fff9f3", "#e8c87a", "#ff8cc8", "#ffffff"];
+        for (var i = 0; i < 160; i++) {
+          confettiPieces.push({
+            x: Math.random() * confettiCanvas.width,
+            y: Math.random() * -confettiCanvas.height,
+            w: 6 + Math.random() * 8,
+            h: 8 + Math.random() * 10,
+            vy: 2 + Math.random() * 4,
+            vx: -2 + Math.random() * 4,
+            rot: Math.random() * Math.PI * 2,
+            vr: -0.15 + Math.random() * 0.3,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      function drawConfetti() {
+        if (!animatingConfetti) return;
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        for (var i = 0; i < confettiPieces.length; i++) {
+          var c = confettiPieces[i];
+          c.y += c.vy;
+          c.x += c.vx + Math.sin(c.y * 0.01) * 0.5;
+          c.rot += c.vr;
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        }
+        requestAnimationFrame(drawConfetti);
+      }
+
+      var heartRainInterval = null;
+
+      function heartRain() {
+        var chars = ["💗", "💖", "💕", "🩷", "💞", "✨"];
+        heartRainInterval = setInterval(function () {
+          var el = document.createElement("span");
+          el.textContent = chars[Math.floor(Math.random() * chars.length)];
+          el.style.position = "fixed";
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.top = "-30px";
+          el.style.fontSize = 18 + Math.random() * 16 + "px";
+          el.style.zIndex = "98";
+          el.style.pointerEvents = "none";
+          el.style.opacity = "0.95";
+          el.style.transition = "transform 4s linear, opacity 4s ease";
+          document.body.appendChild(el);
+          requestAnimationFrame(function () {
+            el.style.transform = "translateY(" + (window.innerHeight + 40) + "px) rotate(" + (Math.random() * 40 - 20) + "deg)";
+            el.style.opacity = "0.85";
+          });
+          setTimeout(function () {
+            el.remove();
+          }, 4200);
+        }, 120);
+      }
+
+      function celebrate() {
+        quizContainer.innerHTML =
+          "<div class=\"question-block\" style=\"text-align:center;border:2px dashed var(--pink-mid);\">" +
+          "<p style=\"font-family:'Pacifico',cursive;font-size:1.5rem;color:var(--pink-deep);\">¡Misión completada!</p>" +
+          "<p style=\"margin-top:0.5rem;font-weight:600;\">Eres la mejor — <span class=\"highlight\">BOOYAH</span> en el alma 💖</p>" +
+          "</div>";
+
+        mainWrap.classList.add("screen-shake");
+        setTimeout(function () {
+          mainWrap.classList.remove("screen-shake");
+        }, 1500);
+
+        booyahOverlay.classList.add("active");
+        booyahOverlay.setAttribute("aria-hidden", "false");
+
+        spawnConfetti();
+        animatingConfetti = true;
+        drawConfetti();
+        heartRain();
+
+        setTimeout(function () {
+          animatingConfetti = false;
+          ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          if (heartRainInterval) clearInterval(heartRainInterval);
+          booyahOverlay.classList.remove("active");
+          booyahOverlay.setAttribute("aria-hidden", "true");
+        }, 5000);
+      }
+
+    })();
+  </script>
+</body>
+</html>
